@@ -1,0 +1,10 @@
+post http://localhost:3001/api/students
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "age": 25,
+    "phone": "1234567890",
+    "skills": ["NodeJs", "ReactJs"]
+}

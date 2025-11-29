@@ -1,6 +1,8 @@
 import swaggerJSDoc from "swagger-jsdoc";
 import swaggerUi, { serve } from "swagger-ui-express";
+import dotenv from "dotenv";
 
+dotenv.config();
 const options = {
   definition: {
     openapi: "3.0.0",
@@ -11,7 +13,7 @@ const options = {
     },
     servers: [
       {
-        url: "http://localhost:3001/api",
+        url: process.env.API_URL,
       },
     ],
 
