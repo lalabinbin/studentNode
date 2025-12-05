@@ -1,15 +1,14 @@
-import swaggerJSDoc from "swagger-jsdoc";
-import swaggerUi, { serve } from "swagger-ui-express";
+import swaggerJsdoc from "swagger-jsdoc";
+import swaggerUi from "swagger-ui-express";
 import dotenv from "dotenv";
-
 dotenv.config();
-const options = {
+const swaggerOptions = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "User API Documentation",
+      title: "Auth API",
       version: "1.0.0",
-      description: "REST API for managing users",
+      description: "Tai lieu API cho he thong dang nhap",
     },
     servers: [
       {
@@ -18,45 +17,78 @@ const options = {
     ],
 
     components: {
+      securitySchemes: {
+        BearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
+      },
+
       schemas: {
-        Student: {
+        User: {
           type: "object",
           properties: {
             _id: { type: "string" },
             name: { type: "string" },
             email: { type: "string" },
-            age: { type: "number" },
-            phone: { type: "string" },
-            skills: {
-              type: "array",
-              items: { type: "string" },
-            },
-            createdAt: { type: "string", format: "date-time" },
-            updatedAt: { type: "string", format: "date-time" },
+            role: { type: "string", enum: ["user", "admin"] },
+            createdAt: { type: "string" },
           },
         },
-        CreateStudentInput: {
+
+        RegisterRequest: {
           type: "object",
-          required: ["name", "email", "age", "phone", "skills"],
+          required: ["email", "password", "name"],
           properties: {
             name: { type: "string" },
             email: { type: "string" },
-            age: { type: "number" },
-            phone: { type: "string" },
-            skills: { type: "array", items: { type: "string" } },
+            password: { type: "string", minLength: 6 },
+          },
+        },
+
+        LoginRequest: {
+          type: "object",
+          required: ["email", "password"],
+          properties: {
+            email: { type: "string" },
+            password: { type: "string" },
+          },
+        },
+
+        AuthResponse: {
+          type: "object",
+          properties: {
+            success: { type: "boolean" },
+            message: { type: "string" },
+            data: {
+              type: "object",
+              properties: {
+                token: { type: "string" },
+                user: { $ref: "#/components/schemas/User" },
+              },
+            },
+          },
+        },
+
+        ErrorResponse: {
+          type: "object",
+          properties: {
+            success: { type: "boolean", example: false },
+            message: { type: "string" },
+            errorCode: { type: "string" },
           },
         },
       },
     },
   },
-  apis: ["./src/routes/*.js"], // đường dẫn đến file routes có JSDoc Swagger
+
+  apis: ["./src/routes/*.js"],
 };
 
-const swaggerSpec = swaggerJSDoc(options);
+export const swaggerSpec = swaggerJsdoc(swaggerOptions);
 
-const swaggerDocs = (app) => {
+export const swaggerDocs = (app) => {
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-  console.log("📌 Swagger Docs available at: http://localhost:3001/api-docs");
+  console.log(`Swagger running at: http://localhost:3001/api-docs`);
 };
-
-export default swaggerDocs;

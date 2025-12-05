@@ -1,10 +1,25 @@
-post http://localhost:3001/api/students
+POST http://localhost:3001/api/auth/register
 Content-Type: application/json
 
 {
-    "name": "John Doe",
-    "email": "john.doe@example.com",
-    "age": 25,
-    "phone": "1234567890",
-    "skills": ["NodeJs", "ReactJs"]
+  "email": "min@gmail.com",
+  "password": "123456",
+  "name": "Senior Developer"
 }
+
+###
+POST http://localhost:3001/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "minhdz1234567891011@example.com",
+  "password": "password123"
+}
+
+###
+GET http://localhost:3001/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmVmMGU1ODMxN2JjOWZmODRhODFmNiIsImlhdCI6MTc2NDY4NDA5NywiZXhwIjoxNzY0NzcwNDk3fQ.chU4yN8FQ1Op880VNoddsn60nu3AoNMtkh_O85fUs9E
+
+###
+GET http://localhost:3001/api/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmVmMGU1ODMxN2JjOWZmODRhODFmNiIsImlhdCI6MTc2NDY4NDA5NywiZXhwIjoxNzY0NzcwNDk3fQ.chU4yN8FQ1Op880VNoddsn60nu3AoNMtkh_O85fUs9E
