@@ -1,7 +1,15 @@
-import express from 'express';
-import { register, login, getMe, logout, refresh } from '../controllers/authController.js';
-import { protect } from '../middleware/authMiddleware.js';
-
+import express from "express";
+import {
+  register,
+  login,
+  getMe,
+  logout,
+  refresh,
+  deleteUser,
+  updateUser,
+  getAllUser,
+} from "../controllers/authController.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 /**
@@ -43,8 +51,7 @@ const router = express.Router();
  *       500:
  *         description: Lỗi hệ thống
  */
-router.post('/register', register);
-
+router.post("/register", register);
 
 /**
  * @swagger
@@ -80,8 +87,7 @@ router.post('/register', register);
  *       500:
  *         description: Lỗi hệ thống
  */
-router.post('/login', login);
-
+router.post("/login", login);
 
 /**
  * @swagger
@@ -104,8 +110,7 @@ router.post('/login', login);
  *             example:
  *               message: "INVALID_REFRESH_TOKEN"
  */
-router.post('/refresh-token', refresh);
-
+router.post("/refresh-token", refresh);
 
 /**
  * @swagger
@@ -147,8 +152,7 @@ router.post('/refresh-token', refresh);
  *               message: "Token không hợp lệ hoặc đã hết hạn"
  *               errorcode: "TOKEN_INVALID"
  */
-router.get('/me', protect, getMe);
-
+router.get("/me", protect, getMe);
 
 /**
  * @swagger
@@ -184,6 +188,127 @@ router.get('/me', protect, getMe);
  *       500:
  *         description: Lỗi hệ thống
  */
-router.post('/logout', protect, logout);
+router.post("/logout", protect, logout);
+
+/**
+ * @swagger
+ * /auth/delete:
+ *   delete:
+ *     tags: [Auth]
+ *     summary: Xóa tài khoản người dùng
+ *     security:
+ *       - BearerAuth: []
+ *     requestBody:
+ *       required: false
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties: {}
+ *     responses:
+ *       200:
+ *         description: Xóa tài khoản thành công
+ *         content:
+ *           application/json:
+ *             example:
+ *               success: true
+ *               message: "Xóa tài khoản thành công"
+ *       401:
+ *         description: Không có token hoặc token sai
+ *         content:
+ *           application/json:
+ *             example:
+ *               success: false
+ *               message: "Token không hợp lệ hoặc đã hết hạn"
+ *               errorcode: "TOKEN_INVALID"
+ *       500:
+ *         description: Lỗi hệ thống
+ */
+router.delete("/delete/:id", protect, deleteUser);
+
+/**
+ * @swagger
+ * /auth/update/:id:
+ *   put:
+ *     tags: [Auth]
+ *     summary: Cập nhật thông tin người dùng
+ *     security:
+ *       - BearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/UserUpdate"
+ *     responses:
+ *       200:
+ *         description: Cập nhật thông tin thành công
+ *         content:
+ *           application/json:
+ *             example:
+ *               success: true
+ *               message: "Cập nhật thông tin thành công"
+ *               data:
+ *                 _id: "123"
+ *                 email: "user@example.com"
+ *                 name: "John Doe"
+ *                 role: "user"
+ *       401:
+ *         description: Không có token hoặc token sai
+ *         content:
+ *           application/json:
+ *             example:
+ *               success: false
+ *               message: "Token không hợp lệ hoặc đã hết hạn"
+ *               errorcode: "TOKEN_INVALID"
+ *       500:
+ *         description: Lỗi hệ thống
+ */
+router.put("/update/:id", protect, updateUser);
+
+/**
+ * @swagger
+ * /auth/getAllUser:
+ *   get:
+ *     tags: [Auth]
+ *     summary: Lấy tất cả người dùng
+ *     security:
+ *       - BearerAuth: []
+ *     requestBody:
+ *       required: false
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties: {}
+ *     responses:
+ *       200:
+ *         description: Lấy tất cả người dùng thành công
+ *         content:
+ *           application/json:
+ *             example:
+ *               success: true
+ *               message: "Lấy tất cả người dùng thành công"
+ *               data:
+ *                 - _id: "123"
+ *                   email: "user@example.com"
+ *                   name: "John Doe"
+ *                   role: "user"
+ *                 - _id: "456"
+ *                   email: "admin@example.com"
+ *                   name: "Admin User"
+ *                   role: "admin"
+ *       401:
+ *         description: Không có token hoặc token sai
+ *         content:
+ *           application/json:
+ *             example:
+ *               success: false
+ *               message: "Token không hợp lệ hoặc đã hết hạn"
+ *               errorcode: "TOKEN_INVALID"
+ *       500:
+ *         description: Lỗi hệ thống
+ */
+router.get("/getAllUser", protect, authorize('admin'), getAllUser);
 
 export default router;

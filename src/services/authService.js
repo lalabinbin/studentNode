@@ -1,5 +1,5 @@
-import User from '../models/userModel.js';
-import jwt from 'jsonwebtoken';
+import User from "../models/userModel.js";
+import jwt from "jsonwebtoken";
 
 // Hàm tạo Access Token và Refresh Token
 const generateTokens = (userId) => {
@@ -9,23 +9,26 @@ const generateTokens = (userId) => {
   });
 
   // Tạo refresh token
-  const refreshToken = jwt.sign({ id: userId }, process.env.JWT_REFRESH_SECRET, {
-    expiresIn: process.env.JWT_REFRESH_EXPIRE,
-  });
+  const refreshToken = jwt.sign(
+    { id: userId },
+    process.env.JWT_REFRESH_SECRET,
+    {
+      expiresIn: process.env.JWT_REFRESH_EXPIRE,
+    }
+  );
 
   return { accessToken, refreshToken };
 };
 
-
 // 1. Đăng ký
-export const registerUser = async ({ email, password, name }) => {
+export const registerUser = async ({ email, password, name, role }) => {
   const userExists = await User.findOne({ email });
   if (userExists) {
-    throw new Error('EMAIL_EXIST');
+    throw new Error("EMAIL_EXIST");
   }
 
   // Model sẽ tự động hash password nhờ pre('save')
-  const newUser = await User.create({ email, password, name });
+  const newUser = await User.create({ email, password, name, role });
 
   return newUser;
 };
@@ -60,6 +63,7 @@ export const loginUser = async ({ email, password }) => {
       id: user._id,
       name: user.name,
       email: user.email,
+      role: user.role,
     },
   };
 };
@@ -107,9 +111,63 @@ export const logoutUser = async (userId) => {
     await User.findByIdAndUpdate(userId, { refreshToken: null });
     return { success: true };
   } catch (err) {
-    throw new Error('LOGOUT_FAILED');
+    throw new Error("LOGOUT_FAILED");
   }
 };
 export const getMe = async (user) => {
   return user;
+};
+
+// 4. Xóa tài khoản
+export const deleteUser = async (userId) => {
+  const user = await User.findById(userId);
+  if (!user) throw new Error("USER_NOT_FOUND");
+
+  await User.findByIdAndDelete(userId);
+  return true;
+};
+
+// 5. Cap nhat thong tin nguoi dung
+export const updateUser = async (
+  targetUserId,
+  currentUserId,
+  currentUserRole,
+  data
+) => {
+  // Tìm user cần update
+  const user = await User.findById(targetUserId);
+
+  if (!user) throw new Error("USER_NOT_FOUND");
+
+  // CHECK QUYỀN:
+  // 1. User tự update chính mình: OK
+  // 2. Admin update bất kỳ ai: OK
+  // 3. User update người khác: FORBIDDEN
+  const isSelf = targetUserId === currentUserId;
+  const isAdmin = currentUserRole === "admin";
+
+  if (!isSelf && !isAdmin) {
+    throw new Error("FORBIDDEN"); // Không có quyền
+  }
+
+  // Hash password nếu có trong data
+  if (data.password) {
+    const bcrypt = await import("bcryptjs");
+    const salt = await bcrypt.genSalt(10);
+    data.password = await bcrypt.hash(data.password, salt);
+  }
+
+  // Cập nhật user
+  const updatedUser = await User.findByIdAndUpdate(targetUserId, data, {
+    new: true,
+    runValidators: true,
+  }).select("-password");
+
+  return updatedUser;
+};
+
+// 6. Lấy tất cả người dùng
+export const getAllUser = async () => {
+  const users = await User.find().select("-password");
+  return users;
 };

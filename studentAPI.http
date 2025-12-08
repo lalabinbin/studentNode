@@ -2,9 +2,10 @@ POST http://localhost:3001/api/auth/register
 Content-Type: application/json
 
 {
-  "email": "min@gmail.com",
+  "email": "min789@gmail.com",
   "password": "123456",
-  "name": "Senior Developer"
+  "name": "Senior Developer",
+  "role": "admin"
 }
 
 ###
@@ -12,8 +13,8 @@ POST http://localhost:3001/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "minhdz1234567891011@example.com",
-  "password": "password123"
+  "email": "min789@gmail.com",
+  "password": "123456"
 }
 
 ###
@@ -23,3 +24,53 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmVmMGU1O
 ###
 GET http://localhost:3001/api/auth/logout
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmVmMGU1ODMxN2JjOWZmODRhODFmNiIsImlhdCI6MTc2NDY4NDA5NywiZXhwIjoxNzY0NzcwNDk3fQ.chU4yN8FQ1Op880VNoddsn60nu3AoNMtkh_O85fUs9E
+
+###
+DELETE http://localhost:3001/api/auth/delete/6933228fa3e060d6a28c9956
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzMyMjhmYTNlMDYwZDZhMjhjOTk1NiIsImlhdCI6MTc2NTAyMTY4NywiZXhwIjoxNzY1MDIyNTg3fQ.PJ8p0cKqKc1I3SaiJI4CELbSyBU1xHmgvWwBjvpAnmA
+
+###
+PUT http://localhost:3001/api/auth/update/693429d87f87b177a9fcd9c5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzQyYTQ2N2Y4N2IxNzdhOWZjZDljYiIsImlhdCI6MTc2NTAyNjM4NCwiZXhwIjoxNzY1MDI3Mjg0fQ.vH6f8FXaWnRsMviGuoCl2u_foWdV-bFpVwOgm241b_Q
+Content-Type: application/json
+
+{
+  "name": "Middle Developer",
+  "role": "user"
+}
+
+###
+GET http://localhost:3001/api/auth/getAllUser
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU5YTUxYWVmOGRhNWNjMWJlMjk4YiIsImlhdCI6MTc2NTE5ODQ1OCwiZXhwIjoxNzY1MTk5MzU4fQ.-NAHD7SzWSc-vI0hvxvgykUoLAaF9sSp5Wk81_KEeNo
+
+### Create Project
+POST http://localhost:3001/api/projects
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU5YTUxYWVmOGRhNWNjMWJlMjk4YiIsImlhdCI6MTc2NTIwMTM5OCwiZXhwIjoxNzY1MjAyMjk4fQ.SoykgpfUV9lWlws01ZWXSIJz_vPFZsxcA8RGnLX7pMM
+Content-Type: application/json
+
+{
+  "name": "Web Cá Cược Đá Bóng Uy Tín",
+  "description": "Website cá cược đá bóng uy tín",
+  "status": "pending"
+}
+
+### Get All Projects
+GET http://localhost:3001/api/projects
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU5YTUxYWVmOGRhNWNjMWJlMjk4YiIsImlhdCI6MTc2NTE5MjU1OCwiZXhwIjoxNzY1MTkzNDU4fQ.ZmaOxZDCyWIVpIVbhucoxenGaWEIPzUT-IlXKALMxeU
+
+### Get Project by ID
+GET http://localhost:3001/api/projects/6936b3aefed56db32b7316d0
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU5YTUxYWVmOGRhNWNjMWJlMjk4YiIsImlhdCI6MTc2NTE5MjU1OCwiZXhwIjoxNzY1MTkzNDU4fQ.ZmaOxZDCyWIVpIVbhucoxenGaWEIPzUT-IlXKALMxeU
+
+### Update Project
+PUT http://localhost:3001/api/projects/6936b3aefed56db32b7316d0
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU5YTUxYWVmOGRhNWNjMWJlMjk4YiIsImlhdCI6MTc2NTE5MjU1OCwiZXhwIjoxNzY1MTkzNDU4fQ.ZmaOxZDCyWIVpIVbhucoxenGaWEIPzUT-IlXKALMxeU
+Content-Type: application/json
+
+{
+  "status": "Completed"
+}
+
+### Delete Project
+DELETE http://localhost:3001/api/projects/6936b3aefed56db32b7316d0
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzU5YTUxYWVmOGRhNWNjMWJlMjk4YiIsImlhdCI6MTc2NTE5MjU1OCwiZXhwIjoxNzY1MTkzNDU4fQ.ZmaOxZDCyWIVpIVbhucoxenGaWEIPzUT-IlXKALMxeU
